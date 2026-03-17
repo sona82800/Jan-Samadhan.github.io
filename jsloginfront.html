@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Login / Register • Government Services</title>
+<style>
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica Neue,Arial;background:var(--bg);color:var(--text)}
+:root{--bg:#f6f9ff;--surface:#ffffff;--text:#0b2b5c;--muted:#4b6485;--primary:#1061d8;--primary-600:#0e55bf;--outline:#d9e6ff;--shadow:0 10px 25px rgba(16,97,216,.12)}
+[data-theme="dark"]{--bg:#0c111b;--surface:#101725;--text:#e6eefc;--muted:#a9b8d4;--primary:#54a0ff;--primary-600:#4290f4;--outline:#1c2738;--shadow:0 10px 25px rgba(0,0,0,.35)}
+a{color:var(--primary);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700}
+.brand svg{width:26px;height:26px}
+.theme{background:transparent;color:var(--text);border:1px solid var(--outline);border-radius:.5rem;padding:.4rem .6rem}
+.panel{background:var(--surface);border:1px solid var(--outline);border-radius:1rem;box-shadow:var(--shadow);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{background:transparent;border:1px solid var(--outline);color:var(--text);padding:.5rem .8rem;border-radius:.6rem}
+.tab[aria-selected="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.form h2{margin:.2rem 0 .8rem 0;color:var(--text);font-size:1.2rem}
+.field{margin-bottom:.8rem}
+.field label{display:block;margin-bottom:.25rem;color:var(--muted)}
+.field input{width:100%;padding:.55rem .6rem;border:1px solid var(--outline);border-radius:.5rem;background:var(--surface);color:var(--text)}
+.submit{background:var(--primary);color:#fff;border:none;padding:.65rem .9rem;border-radius:.6rem}
+.note{margin-top:.6rem;color:var(--muted);font-size:.95rem}
+.media{display:flex;align-items:center;justify-content:center}
+@media (max-width:720px){.panel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a href="indexservice.html" class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1061d8"/></svg>
+      <span>Government Service Transparency System</span>
+    </a>
+    <button class="theme" id="theme-toggle">Dark/Light</button>
+  </div>
+  <div class="panel" role="region" aria-label="Authentication">
+    <div>
+      <div class="tabs" role="tablist" aria-label="Login and Register">
+        <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login">Login</button>
+        <button class="tab" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register">Register</button>
+      </div>
+      <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+        <div class="form">
+          <h2>Login</h2>
+          <form id="login-form">
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="submit" type="submit">Login</button>
+            <div id="login-message" class="note"></div>
+            <div class="note">Forgot password? Contact support.</div>
+          </form>
+        </div>
+      </div>
+      <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <div class="form">
+          <h2>Register</h2>
+          <form id="register-form">
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="reg-email">Email</label>
+              <input id="reg-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="reg-phone">Phone</label>
+              <input id="reg-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" required>
+            </div>
+            <div class="field">
+              <label for="reg-confirm">Confirm Password</label>
+              <input id="reg-confirm" name="confirm" type="password" required>
+            </div>
+            <button class="submit" type="submit">Create Account</button>
+            <div id="register-message" class="note"></div>
+            <a href="indexservice.html" class="tab"> Back</a>
+            <div class="note">By registering, you agree to the Terms and Privacy Policy.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="media" aria-label="Jan Samadhan">
+      <figure style="margin:0;width:100%">
+        <img src="jslogo.png" alt="Jan Samadhan" style="display:block;margin:0 auto;max-width:100%;border-radius:.75rem;border:1px solid var(--outline);box-shadow:var(--shadow)">
+      </figure>
+      <div id="db-status" style="margin-top: 10px; font-size: 0.8rem; text-align: center;">Checking database connectivity...</div>
+    </div>
+  </div>
+</div>
+<script>
+const body=document.body
+const themeToggle=document.getElementById('theme-toggle')
+themeToggle.addEventListener('click',()=>{if(body.getAttribute('data-theme')==='dark'){body.setAttribute('data-theme','light')}else{body.setAttribute('data-theme','dark')}})
+const tabLogin=document.getElementById('tab-login')
+const tabRegister=document.getElementById('tab-register')
+const panelLogin=document.getElementById('panel-login')
+const panelRegister=document.getElementById('panel-register')
+function show(which){
+  const isLogin=which==='login'
+  tabLogin.setAttribute('aria-selected',isLogin?'true':'false')
+  tabRegister.setAttribute('aria-selected',isLogin?'false':'true')
+  panelLogin.hidden=!isLogin
+  panelRegister.hidden=isLogin
+}
+tabLogin.addEventListener('click',()=>show('login'))
+tabRegister.addEventListener('click',()=>show('register'))
+
+// Check database connectivity
+async function checkDB() {
+  const dbStatus = document.getElementById('db-status');
+  try {
+    const res = await fetch('/status');
+    const data = await res.json();
+    if (res.ok && data.status === 'connected') {
+      dbStatus.innerHTML = '<span style="color: green;">● Database Online</span>';
+    } else {
+      dbStatus.innerHTML = `<span style="color: red;">● Database Offline: ${data.message || 'Unknown error'}</span>`;
+    }
+  } catch (err) {
+    dbStatus.innerHTML = '<span style="color: red;">● Database Offline (Server Not Running)</span>';
+  }
+}
+checkDB();
+
+const loginForm = document.getElementById('login-form');
+const registerForm = document.getElementById('register-form');
+const loginMessage = document.getElementById('login-message');
+const registerMessage = document.getElementById('register-message');
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+
+  try {
+    const response = await fetch('/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await response.json();
+    if (response.ok) {
+      localStorage.setItem('user', JSON.stringify(data.user));
+      loginMessage.textContent = 'Login successful! Redirecting...';
+      loginMessage.style.color = 'green';
+      setTimeout(() => { window.location.href = 'indexservice.html'; }, 1500);
+    } else {
+      loginMessage.textContent = data.error || 'Login failed';
+      loginMessage.style.color = 'red';
+    }
+  } catch (error) {
+    loginMessage.textContent = 'Error connecting to server';
+    loginMessage.style.color = 'red';
+  }
+});
+
+registerForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('reg-name').value;
+  const email = document.getElementById('reg-email').value;
+  const phone = document.getElementById('reg-phone').value;
+  const password = document.getElementById('reg-password').value;
+  const confirm = document.getElementById('reg-confirm').value;
+
+  if (password !== confirm) {
+    registerMessage.textContent = 'Passwords do not match';
+    registerMessage.style.color = 'red';
+    return;
+  }
+
+  try {
+    const response = await fetch('/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, phone, password })
+    });
+    const data = await response.json();
+    if (response.ok) {
+      registerMessage.textContent = 'Registration successful! You can now login.';
+      registerMessage.style.color = 'green';
+      setTimeout(() => { show('login'); }, 1500);
+    } else {
+      registerMessage.textContent = data.error || 'Registration failed';
+      registerMessage.style.color = 'red';
+    }
+  } catch (error) {
+    registerMessage.textContent = 'Error connecting to server';
+    registerMessage.style.color = 'red';
+  }
+});
+</script>
+</body>
+</html>

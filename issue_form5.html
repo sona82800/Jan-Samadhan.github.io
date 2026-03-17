@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanitation Department - Submit Complaint</title>
+<style>
+  :root {
+    --bg: #f6f9ff;
+    --surface: #ffffff;
+    --text: #0b2b5c;
+    --muted: #4b6485;
+    --primary: #8b4513; /* Sanitation color */
+    --primary-600: #6d3510;
+    --outline: #d9e6ff;
+    --shadow: 0 10px 25px rgba(139,69,19,.12);
+  }
+
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.5;
+  }
+
+  .form-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 32px;
+    background: var(--surface);
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+  }
+
+  h1 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: var(--primary);
+    border-bottom: 2px solid var(--outline);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 24px 0 16px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 1.2rem;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="file"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 0.5rem;
+    border: 1px solid var(--outline);
+    background: var(--surface);
+    font-size: 1rem;
+    color: var(--text);
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .captcha-container {
+    background: #f0f4f8;
+    padding: 12px;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .captcha-code {
+    font-family: monospace;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    background: #fff;
+    padding: 4px 12px;
+    border: 1px dashed var(--muted);
+    user-select: none;
+  }
+
+  .btn-submit {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 0.6rem;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+  }
+
+  .btn-submit:hover {
+    background: var(--primary-600);
+  }
+
+  .confirmation-box {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 1rem;
+    margin-top: 20px;
+  }
+
+  .confirmation-box h2 {
+    color: #2e7d32;
+    margin-top: 0;
+  }
+
+  .complaint-id {
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  @media (max-width: 600px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-container" id="form-wrapper">
+  <h1>Sanitation Department - Complainant Information</h1>
+  
+  <form id="complaint-form">
+    <!-- Complainant Information -->
+    <div class="section-title">Complainant Information</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="full-name">Full Name</label>
+        <input type="text" id="full-name" name="full-name" required placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label for="contact-number">Contact Number</label>
+        <input type="tel" id="contact-number" name="contact-number" required placeholder="Enter mobile number">
+      </div>
+      <div class="form-group">
+        <label for="email-id">Email ID (optional)</label>
+        <input type="email" id="email-id" name="email-id" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label for="state">State</label>
+        <input type="text" id="state" name="state" value="Odisha" readonly>
+      </div>
+      <div class="form-group">
+        <label for="district">District</label>
+        <input list="districts-list" id="district" name="district" required placeholder="Search for a district...">
+        <datalist id="districts-list">
+          <option value="Angul">
+          <option value="Balangir">
+          <option value="Balasore">
+          <option value="Bargarh">
+          <option value="Bhadrak">
+          <option value="Boudh">
+          <option value="Cuttack">
+          <option value="Deogarh">
+          <option value="Dhenkanal">
+          <option value="Gajapati">
+          <option value="Ganjam">
+          <option value="Jagatsinghpur">
+          <option value="Jajpur">
+          <option value="Jharsuguda">
+          <option value="Kalahandi">
+          <option value="Kandhamal">
+          <option value="Kendrapara">
+          <option value="Keonjhar">
+          <option value="Khordha">
+          <option value="Koraput">
+          <option value="Malkangiri">
+          <option value="Mayurbhanj">
+          <option value="Nabarangpur">
+          <option value="Nuapada">
+          <option value="Puri">
+          <option value="Rayagada">
+          <option value="Sambalpur">
+          <option value="Sonepur">
+          <option value="Sundergarh">
+        </datalist>
+      </div>
+      <div class="form-group">
+        <label for="city">City / Block</label>
+        <input list="cities-list" id="city" name="city" required placeholder="Search for a city/block...">
+        <datalist id="cities-list">
+          <!-- Dynamically populated -->
+        </datalist>
+      </div>
+      <div class="form-group full-width">
+        <label for="manual-address">Manual Address</label>
+        <textarea id="manual-address" name="manual-address" required placeholder="Enter your detailed address (House No, Street, Landmark, etc.)" style="min-height: 80px;"></textarea>
+      </div>
+    </div>
+
+    <!-- Issue Details -->
+    <div class="section-title">Issue Details</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="department">Department</label>
+        <select id="department" name="department" required>
+          <option value="">-- Select Category --</option>
+          <option value="commercial">Residential</option>
+          <option value="Residential">Market Area</option>
+          <option value="Industrial">Slum Area</option>
+          <option value="Agricultural">Public Area</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="issue-type">Type of Issue</label>
+        <select id="issue-type" name="issue-type" required>
+          <option value="">-- Select Issue Type --</option>
+          <option value="Sewage blockage">Garbage Collection</option>
+          <option value="Sewage blockage">Sewage blockage</option>
+          <option value="Sewage blockage">Public Toilet Maintenance</option>
+          <option value="Drain Overflow Complaint">Drain Overflow Complaint</option>
+          <option value="Fogging Request">Fogging/mosquito Controller</option>
+          <option value="Waste dumping Complaint">Waste dumping Complaint</option>
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <label for="description">Detailed Description</label>
+        <textarea id="description" name="description" required placeholder="Explain your issue in detail..."></textarea>
+      </div>
+      <div class="form-group full-width">
+        <label for="documents">Supporting Documents (PDF, Images)</label>
+        <input type="file" id="documents" name="documents" multiple accept=".pdf,image/*">
+      </div>
+    </div>
+
+    <!-- Complaint Preferences -->
+    <div class="section-title">Complaint Preferences</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="resolution-method">Preferred Resolution Method</label>
+        <select id="resolution-method" name="resolution-method" required>
+          <option value="Email">Email</option>
+          <option value="Phone">Phone</option>
+          <option value="In-Person">In-Person</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="urgency">Urgency Level</label>
+        <select id="urgency" name="urgency" required>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Captcha -->
+    <div class="section-title">Verification</div>
+    <div class="captcha-container">
+      <div class="captcha-code" id="captcha-code">S4N1T</div>
+      <input type="text" id="captcha-input" placeholder="Enter captcha code" required>
+    </div>
+
+    <button type="submit" class="btn-submit">Submit Complaint</button>
+  </form>
+</div>
+
+<!-- Confirmation Message -->
+<div class="form-container confirmation-box" id="confirmation-msg">
+  <h2>Submission Successful!</h2>
+  <p>Thank you! Your complaint has been successfully submitted. Your complaint ID is <span class="complaint-id" id="generated-id"></span>. You can track the status of your complaint using this ID.</p>
+  <button class="btn-submit" onclick="location.reload()">Submit Another Complaint</button>
+</div>
+
+<script>
+  const form = document.getElementById('complaint-form');
+  const formWrapper = document.getElementById('form-wrapper');
+  const confirmationMsg = document.getElementById('confirmation-msg');
+  const generatedIdSpan = document.getElementById('generated-id');
+  const captchaDisplay = document.getElementById('captcha-code');
+  const captchaInput = document.getElementById('captcha-input');
+  const districtSelect = document.getElementById('district');
+  const citySelect = document.getElementById('city');
+  const citiesDatalist = document.getElementById('cities-list');
+  const issueTypeSelect = document.getElementById('issue-type');
+
+  // Mock database of cities/blocks by district
+  const cityDb = {
+    "Angul": ["Angul Town", "Talcher", "Pallahara", "Athmallik", "Kaniha"],
+    "Balangir": ["Balangir Town", "Titlagarh", "Kantabanji", "Patnagarh"],
+    "Balasore": ["Balasore Town", "Jaleswar", "Nilagiri", "Soro", "Basta"],
+    "Bargarh": ["Bargarh Town", "Padampur", "Attabira", "Sohela"],
+    "Bhadrak": ["Bhadrak Town", "Basudevpur", "Chandabali", "Dhamnagar"],
+    "Boudh": ["Boudh Town", "Harbhanga", "Kantamal"],
+    "Cuttack": ["Cuttack City", "Choudwar", "Athagarh", "Banki", "Salipur"],
+    "Deogarh": ["Deogarh Town", "Barkote", "Reamal"],
+    "Dhenkanal": ["Dhenkanal Town", "Kamakhyanagar", "Hindol", "Bhuban"],
+    "Gajapati": ["Paralakhemundi", "Kasinagar", "Mohana", "R.Udayagiri"],
+    "Ganjam": ["Berhampur", "Hinjilicut", "Chatrapur", "Aska", "Bhanjanagar"],
+    "Jagatsinghpur": ["Jagatsinghpur Town", "Paradip", "Tirtol", "Erasama"],
+    "Jajpur": ["Jajpur Town", "Vyasanagar", "Binjharpur", "Sukinda"],
+    "Jharsuguda": ["Jharsuguda Town", "Brajarajnagar", "Belpahar"],
+    "Kalahandi": ["Bhawanipatna", "Junagarh", "Kesinga", "Dharamgarh"],
+    "Kandhamal": ["Phulbani", "G.Udayagiri", "Baliguda", "Daringbadi"],
+    "Kendrapara": ["Kendrapara Town", "Pattamundai", "Aul", "Rajnagar"],
+    "Keonjhar": ["Keonjhar Town", "Barbil", "Anandapur", "Joda", "Champua"],
+    "Khordha": ["Bhubaneswar", "Khordha Town", "Jatni", "Banapur", "Tangi"],
+    "Koraput": ["Koraput Town", "Jeypore", "Sunabeda", "Kotpad"],
+    "Malkangiri": ["Malkangiri Town", "Balimela", "Kalimela"],
+    "Mayurbhanj": ["Baripada", "Rairangpur", "Karanjia", "Udala"],
+    "Nabarangpur": ["Nabarangpur Town", "Umerkote", "Raighar"],
+    "Nuapada": ["Nuapada Town", "Khariar", "Sinapali"],
+    "Puri": ["Puri Town", "Konark", "Pipili", "Nimapada", "Satyabadi"],
+    "Rayagada": ["Rayagada Town", "Gunupur", "Bissam Cuttack"],
+    "Sambalpur": ["Sambalpur City", "Burla", "Hirakud", "Kuchinda", "Rairakhol"],
+    "Sonepur": ["Sonepur Town", "Binka", "Tarbha"],
+    "Sundergarh": ["Rourkela", "Sundergarh Town", "Rajgangpur", "Biramitrapur", "Bonai"]
+  };
+
+  // Update cities when district changes
+  districtSelect.addEventListener('input', () => {
+    const district = districtSelect.value;
+    const cities = cityDb[district] || [];
+    citiesDatalist.innerHTML = cities.map(city => `<option value="${city}">`).join('');
+    citySelect.value = '';
+  });
+
+  // Generate random captcha
+  function generateCaptcha() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let result = '';
+    for (let i = 0; i < 5; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    captchaDisplay.textContent = result;
+    return result;
+  }
+
+  let currentCaptcha = generateCaptcha();
+
+  // Pre-fill logic for Sanitation specifically
+  const urlParams = new URLSearchParams(window.location.search);
+  const prefilledIssue = urlParams.get('issue');
+  if (prefilledIssue) {
+    Array.from(issueTypeSelect.options).forEach(opt => {
+      if (opt.value === prefilledIssue) issueTypeSelect.value = prefilledIssue;
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Verify Captcha
+    if (captchaInput.value.toUpperCase() !== currentCaptcha) {
+      alert('Invalid Captcha! Please try again.');
+      currentCaptcha = generateCaptcha();
+      captchaInput.value = '';
+      return;
+    }
+
+    // Generate random Complaint ID
+    const randomId = 'SAN-' + Math.floor(10000000 + Math.random() * 90000000);
+    generatedIdSpan.textContent = randomId;
+
+    // Show confirmation and hide form
+    formWrapper.style.display = 'none';
+    confirmationMsg.style.display = 'block';
+  });
+</script>
+</body>
+</html>

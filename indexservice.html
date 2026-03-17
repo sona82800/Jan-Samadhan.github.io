@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Government Service Transparency System</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+html{font-size:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica Neue,Arial,"Apple Color Emoji","Segoe UI Emoji";background:var(--bg);color:var(--text)}
+:root{--bg:#f6f9ff;--surface:#ffffff;--text:#0b2b5c;--muted:#4b6485;--primary:#1061d8;--primary-600:#0e55bf;--primary-700:#0b43a0;--ring:#9ec2ff;--outline:#d9e6ff;--gradient:linear-gradient(135deg,#0f5bd8 0%,#1e7df2 60%,#54a0ff 100%);--accent-1:#ff9933;--accent-2:#ffffff;--accent-3:#138808;--shadow:0 10px 25px rgba(16,97,216,.12)}
+[data-theme="dark"]{--bg:#0c111b;--surface:#101725;--text:#e6eefc;--muted:#a9b8d4;--primary:#54a0ff;--primary-600:#4290f4;--primary-700:#3278d6;--ring:#2a4a7a;--outline:#1c2738;--gradient:linear-gradient(135deg,#2563eb 0%,#1e40af 65%,#0ea5e9 100%);--shadow:0 10px 25px rgba(0,0,0,.35)}
+a{color:var(--primary);text-decoration:none}
+a:focus{outline:3px solid var(--ring);outline-offset:2px}
+button{font:inherit}
+.skip{position:absolute;left:-9999px;top:-9999px}
+.skip:focus{left:8px;top:8px;background:var(--surface);color:var(--text);padding:.5rem .75rem;border-radius:.5rem;box-shadow:var(--shadow)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.top-ribbon{background:var(--gradient);color:#fff}
+.top-ribbon .wrap{display:flex;align-items:center;gap:16px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand svg{width:28px;height:28px}
+.ribbon-logos{margin-left:auto;display:flex;align-items:center ;gap:12px}
+.ribbon-logos img{height:24px;width:auto}
+.access{display:flex;align-items:center;gap:8px}
+.access button,.access select{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:.4rem;padding:.35rem .5rem;display:inline-flex;align-items:center;gap:6px}
+.access select{padding:.35rem .5rem}
+.access button:hover{border-color:#fff}
+.nav{background:var(--surface);border-bottom:1px solid var(--outline)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.nav ul{display:flex;list-style:none;margin:0;padding:0;gap:6px;flex-wrap:wrap}
+.nav a{display:block;padding:.85rem .9rem;border-radius:.4rem;color:var(--text)}
+.nav a:hover,.nav a[aria-current="page"]{background:rgba(16,97,216,.08);color:var(--primary)}
+.cta{background:var(--primary);color:#fff;border:none;padding:.65rem 1rem;border-radius:.5rem}
+.cta:hover{background:var(--primary-600)}
+.hero{background:linear-gradient(180deg,rgba(16,97,216,.06),transparent 60%),var(--surface)}
+.slider{position:relative;overflow:hidden;border-bottom:1px solid var(--outline)}
+.slide{min-height:380px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:32px 0;transition:opacity .4s ease}
+.slide .copy{padding:0 16px}
+.slide h1{margin:0;font-size:2rem;line-height:1.2;color:var(--text)}
+.slide p{margin:.75rem 0 1rem;color:var(--muted);font-size:1rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:.5rem}
+.actions .btn{background:var(--primary);color:#fff;padding:.65rem 1rem;border-radius:.6rem;border:none}
+.actions .btn.alt{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.viz{position:relative;height:300px;background:radial-gradient(1200px 300px at 0% 100%,rgba(16,97,216,.15),transparent),radial-gradient(800px 200px at 100% 0%,rgba(84,160,255,.12),transparent);border-radius:1rem;border:1px solid var(--outline)}
+.viz::after{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,153,51,.8) 0 33%,rgba(255,255,255,.9) 33% 66%,rgba(19,136,8,.8) 66%);opacity:.08;mix-blend-mode:screen;border-radius:1rem}
+.charts{position:absolute;inset:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-card{background:var(--surface);border:1px solid var(--outline);border-radius:.75rem;padding:12px;box-shadow:var(--shadow)}
+.bar{height:8px;background:rgba(16,97,216,.15);border-radius:4px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--primary);width:60%;border-radius:4px}
+.line{height:100px;background:linear-gradient(180deg,rgba(16,97,216,.08),transparent);position:relative;border-radius:.5rem}
+.line i{position:absolute;left:0;right:0;height:2px;background:var(--primary);top:50%}
+.indicators{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px}
+.indicators button{width:10px;height:10px;border-radius:50%;border:1px solid var(--primary);background:#fff;opacity:.8}
+[data-theme="dark"] .indicators button{background:var(--surface)}
+.indicators button[aria-current="true"]{background:var(--primary);opacity:1}
+.stats{background:var(--surface)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:18px 16px}
+.stat{background:var(--surface);border:1px solid var(--outline);border-radius:.75rem;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.stat svg{width:28px;height:28px;color:var(--primary)}
+.stat .num{font-weight:800;font-size:1.4rem}
+.tiles .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:24px 16px}
+.tile{background:var(--surface);border:1px solid var(--outline);border-radius:.9rem;padding:18px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.tile:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,97,216,.18)}
+.tile h3{margin:.3rem 0;font-size:1.05rem;color:var(--text)}
+.tile p{margin:0;color:var(--muted)}
+.whatsnew{background:var(--surface);border-top:1px solid var(--outline)}
+.whatsnew .wrap{padding:24px 16px}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:260px;gap:12px;overflow-x:auto;padding-bottom:6px}
+.cards .card{background:var(--surface);border:1px solid var(--outline);border-radius:.8rem;padding:14px;box-shadow:var(--shadow)}
+.dash-preview .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;padding:24px 16px}
+.dash-panel{background:var(--surface);border:1px solid var(--outline);border-radius:.9rem;padding:16px;box-shadow:var(--shadow)}
+.dash-panel h4{margin:.2rem 0 .6rem 0}
+.btn-full{display:inline-block;background:var(--primary);color:#fff;padding:.6rem 1rem;border-radius:.6rem;border:none}
+.footer{background:var(--surface);border-top:1px solid var(--outline);color:var(--muted)}
+.footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;padding:24px 16px}
+.footer a{color:var(--muted)}
+.footer .bar{border-top:1px solid var(--outline);padding:12px 16px;text-align:center}
+.section-title{font-weight:800;font-size:1.15rem;color:var(--text);margin:0 0 .75rem 0}
+.icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--outline);border-radius:.5rem;background:var(--surface);color:var(--primary)}
+.nav-toggle{display:none}
+/* Departments page */
+.dept-hero{background:linear-gradient(180deg,rgba(16,97,216,.08),transparent 60%),var(--surface);border-top:1px solid var(--outline);border-bottom:1px solid var(--outline)}
+.dept-hero .wrap{padding:24px 16px;display:grid;gap:8px}
+.breadcrumb{font-size:.9rem;color:var(--muted)}
+.breadcrumb a{color:var(--muted)}
+.dept-title{margin:0;font-size:1.8rem;color:var(--text)}
+.dept-sub{margin:.35rem 0 0 0;color:var(--muted)}
+.accent-lines{height:6px;display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:6px;overflow:hidden;margin-top:10px}
+.accent-lines i:nth-child(1){background:var(--accent-1)}
+.accent-lines i:nth-child(2){background:var(--accent-2)}
+.accent-lines i:nth-child(3){background:var(--accent-3)}
+.dept-search{background:var(--surface);border:1px solid var(--outline);border-radius:.75rem;padding:10px;display:flex;gap:8px;align-items:center;margin-top:12px;box-shadow:var(--shadow)}
+.dept-search input{flex:1;border:none;outline:none;background:transparent;color:var(--text);font-size:1rem}
+.dept-search button{background:var(--primary);color:#fff;border:none;padding:.55rem .9rem;border-radius:.6rem}
+.filters{background:var(--surface);border-bottom:1px solid var(--outline)}
+.filters .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:14px 16px}
+.filters select,.filters .status{background:var(--surface);border:1px solid var(--outline);border-radius:.6rem;padding:.5rem;color:var(--text)}
+.filters .status{display:flex;gap:8px;align-items:center}
+.filters .status label{display:flex;gap:6px;align-items:center}
+.dept-grid{background:var(--surface)}
+.dept-grid .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 16px}
+.dept-card{background:var(--surface);border:1px solid var(--outline);border-radius:.9rem;padding:14px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease;display:grid;gap:10px}
+.dept-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,97,216,.18)}
+.dept-head{display:flex;align-items:center;gap:10px}
+.dept-logo{width:40px;height:40px;border-radius:.6rem;border:1px solid var(--outline);display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--primary);font-weight:700}
+.dept-name{margin:0;font-size:1.05rem;color:var(--text)}
+.dept-desc{margin:0;color:var(--muted);font-size:.95rem}
+.dept-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dept-stat{background:var(--surface);border:1px solid var(--outline);border-radius:.6rem;padding:8px;text-align:center}
+.dept-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dept-actions .btn{background:var(--primary);color:#fff;padding:.5rem .8rem;border-radius:.6rem;border:none}
+.dept-actions .btn.alt{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.summary{background:var(--surface);border-top:1px solid var(--outline);border-bottom:1px solid var(--outline)}
+.summary .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 16px}
+.summary-item{background:var(--surface);border:1px solid var(--outline);border-radius:.75rem;padding:12px;display:grid;gap:6px}
+.progress{height:8px;background:rgba(16,97,216,.15);border-radius:4px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--primary);width:50%;border-radius:4px}
+.transparency{background:var(--surface)}
+.transparency .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px 16px}
+.transparency a{color:var(--primary)}
+.dept-detail{background:var(--surface)}
+.dept-detail .wrap{padding:18px 16px;display:grid;gap:16px}
+.detail-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.panel{background:var(--surface);border:1px solid var(--outline);border-radius:.75rem;padding:12px;box-shadow:var(--shadow)}
+.panel h4{margin:.2rem 0 .4rem 0}
+/* Modal Styles */
+.modal{display:none;position:fixed;z-index:1000;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:20px}
+.modal.active{display:flex}
+.modal-content{background:var(--surface);border-radius:1rem;width:100%;max-width:500px;padding:24px;box-shadow:var(--shadow);position:relative;animation:modalIn .3s ease}
+@keyframes modalIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--outline);padding-bottom:12px}
+.modal-title{margin:0;font-size:1.25rem;color:var(--text)}
+.close-modal{background:transparent;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted)}
+.services-list{list-style:none;padding:0;margin:0}
+.services-list li{padding:12px;border-bottom:1px solid var(--outline);display:flex;align-items:center;gap:10px}
+.services-list li:last-child{border-bottom:none}
+.services-list li::before{content:"•";color:var(--primary);font-weight:bold}
+@media (max-width:1024px){
+.slide{grid-template-columns:1fr}
+.dash-preview .wrap{grid-template-columns:1fr}
+.stats .wrap{grid-template-columns:repeat(3,1fr)}
+.tiles .wrap{grid-template-columns:repeat(2,1fr)}
+.footer .wrap{grid-template-columns:1fr 1fr}
+.filters .wrap{grid-template-columns:repeat(3,1fr)}
+.dept-grid .wrap{grid-template-columns:repeat(2,1fr)}
+.summary .wrap{grid-template-columns:repeat(2,1fr)}
+.transparency .wrap{grid-template-columns:repeat(2,1fr)}
+.detail-panels{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+.stats .wrap{grid-template-columns:repeat(2,1fr)}
+.tiles .wrap{grid-template-columns:1fr}
+.nav .wrap{flex-wrap:wrap}
+.nav .links{width:100%;order:3}
+.cta{order:2;margin-left:auto}
+.ribbon-logos{display:none}
+.slide h1{font-size:1.6rem}
+.filters .wrap{grid-template-columns:1fr}
+.dept-grid .wrap{grid-template-columns:1fr}
+.summary .wrap{grid-template-columns:1fr}
+.transparency .wrap{grid-template-columns:1fr}
+.detail-panels{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+  <a href="jsloginfront.html"></a>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<div class="top-ribbon" role="banner">
+  <div class="wrap">
+    <div class="brand" aria-label="Government Identity">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><circle cx="12" cy="12" r="8" fill="none" stroke="#1061d8" stroke-width="2"/><path d="M12 5v14M5 12h14" stroke="#1061d8" stroke-width="2"/></svg>
+      <span data-i18n="ministry">Ministry of Digital Governance</span>
+    </div>
+    <div class="ribbon-logos" aria-label="Initiative Logos">
+      <img alt="Digital India" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='24'><rect width='120' height='24' fill='none'/><text x='0' y='17' font-size='16' font-family='Segoe UI' fill='white'>Digital India</text></svg>">
+      <img alt="Transparency Initiative" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='24'><rect width='180' height='24' fill='none'/><text x='0' y='17' font-size='16' font-family='Segoe UI' fill='white'>Transparency Initiative</text></svg>">
+    </div>
+    <div class="access" aria-label="Accessibility Controls">
+      <button type="button" id="theme-toggle" aria-label="Toggle dark or light mode">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-4.97-4.03-9-9-9z" fill="#fff"/></svg>
+        <span data-i18n="mode">Dark/Light</span>
+      </button>
+      <label for="lang" class="vis" aria-hidden="true" style="position:absolute;left:-9999px">Language</label>
+      <select id="lang" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+        <option value="bn">বাংলা</option>
+        <option value="mr">मराठी</option>
+      </select>
+      <button type="button" aria-label="Chatbot and help">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v11H7l-3 3V4z" fill="#fff"/></svg>
+        <span data-i18n="help">Help</span>
+      </button>
+    </div>
+  </div>
+</div>
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    <ul class="links" role="menubar">
+      <li role="none"><a role="menuitem" href="#" aria-current="page" data-i18n="home">Home</a></li>
+      <li role="none"><a role="menuitem" href="#" data-i18n="services">Services</a></li>
+      <li role="none"><a role="menuitem" href="#departments" data-i18n="departments">Departments</a></li>
+      <li role="none"><a role="menuitem" href="#" data-i18n="dashboard">Transparency Dashboard</a></li>
+      <li role="none"><a role="menuitem" href="#" data-i18n="reports">Reports & Analytics</a></li>
+      <li role="none"><a role="menuitem" href="#" data-i18n="grievance">Grievance / Feedback</a></li>
+    </ul>
+<div id="auth-container">
+  <a class="cta" href="jsloginfront.html" aria-label="Login or Register" data-i18n="login">Login / Register</a>
+</div>
+  </div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="slider">
+      <div class="wrap">
+        <div class="slide" aria-roledescription="slide" aria-label="Transparent Governance">
+          <div class="copy">
+            <h1 data-i18n="headline">Transparent Governance. Trusted Services. Empowered Citizens.</h1>
+            <p data-i18n="subtext">Track, monitor, and analyze government services in real time</p>
+            <div class="actions">
+              <button class="btn" data-i18n="explore">Explore Services</button>
+              <button class="btn alt" data-i18n="viewdash">View Transparency Dashboard</button>
+            </div>
+          </div>
+          <div class="viz" aria-hidden="true">
+            <div class="charts">
+              <div class="mini-card">
+                <div class="section-title" data-i18n="timelines">Service timelines</div>
+                <div class="bar"><span style="width:70%"></span></div>
+                <div class="bar" style="margin-top:8px"><span style="width:55%"></span></div>
+              </div>
+              <div class="mini-card">
+                <div class="section-title" data-i18n="approvals">Approval status</div>
+                <div class="line"><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide" aria-roledescription="slide" aria-label="Accountability">
+          <div class="copy">
+            <h1 data-i18n="headline2">Accountability through open data and service visibility</h1>
+            <p data-i18n="subtext2">Monitor performance metrics across departments and services</p>
+            <div class="actions">
+              <button class="btn" data-i18n="explore">Explore Services</button>
+              <button class="btn alt" data-i18n="viewdash">View Transparency Dashboard</button>
+            </div>
+          </div>
+          <div class="viz" aria-hidden="true">
+            <div class="charts">
+              <div class="mini-card">
+                <div class="section-title" data-i18n="performance">Performance metrics</div>
+                <div class="bar"><span style="width:80%"></span></div>
+                <div class="bar" style="margin-top:8px"><span style="width:65%"></span></div>
+              </div>
+              <div class="mini-card">
+                <div class="section-title" data-i18n="status">Service status</div>
+                <div class="line"><i style="top:40%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide" aria-roledescription="slide" aria-label="Accessibility">
+          <div class="copy">
+            <h1 data-i18n="headline3">Accessible and citizen-friendly government services</h1>
+            <p data-i18n="subtext3">Use multilingual support, adjustable fonts, and high-contrast views</p>
+            <div class="actions">
+              <button class="btn" data-i18n="explore">Explore Services</button>
+              <button class="btn alt" data-i18n="viewdash">View Transparency Dashboard</button>
+            </div>
+          </div>
+          <div class="viz" aria-hidden="true">
+            <div class="charts">
+              <div class="mini-card">
+                <div class="section-title" data-i18n="coverage">National coverage</div>
+                <div class="bar"><span style="width:92%"></span></div>
+                <div class="bar" style="margin-top:8px"><span style="width:48%"></span></div>
+              </div>
+              <div class="mini-card">
+                <div class="section-title" data-i18n="delivery">Service delivery</div>
+                <div class="line"><i style="top:60%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="indicators" role="tablist" aria-label="Slide indicators">
+        <button role="tab" aria-controls="slide-1" aria-current="true"></button>
+        <button role="tab" aria-controls="slide-2"></button>
+        <button role="tab" aria-controls="slide-3"></button>
+      </div>
+    </div>
+  </section>
+  <section class="stats" aria-label="Quick statistics">
+    <div class="wrap">
+      <div class="stat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18v-2H3v2zm2-4h14l-2-8H7l-2 8zm4-10h6l1-2H6l1 2z" fill="currentColor"/></svg>
+        <div>
+          <div class="num">124</div>
+          <div data-i18n="dept">Departments Onboarded</div>
+        </div>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div>
+          <div class="num">1,842</div>
+          <div data-i18n="servicesStat">Total Services</div>
+        </div>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c0-4 3-7 7-7s7 3 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div>
+          <div class="num">5.3M</div>
+          <div data-i18n="users">Registered Users</div>
+        </div>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+        <div>
+          <div class="num">32.8M</div>
+          <div data-i18n="tx">Total Transactions</div>
+        </div>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l4 2" stroke="currentColor" stroke-width="2"/></svg>
+        <div>
+          <div class="num">2.4d</div>
+          <div data-i18n="avg">Average Service Delivery Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tiles" aria-label="Key actions">
+    <div class="wrap">
+      <div class="tile">
+        <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 21h18V9L12 3 3 9v12z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+        <h3 data-i18n="tile1">Departments & Entities</h3>
+        <p data-i18n="tile1d">Browse all participating ministries and agencies</p>
+      </div>
+      <div class="tile">
+        <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16v10H4zM8 3h8v4H8z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+        <h3 data-i18n="tile2">Citizen Services</h3>
+        <p data-i18n="tile2d">Access services unified across government</p>
+      </div>
+      <div class="tile">
+        <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 4h12v4H6zM6 10h12v10H6z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+        <h3 data-i18n="tile3">Service Registrations</h3>
+        <p data-i18n="tile3d">Register, track, and manage applications</p>
+      </div>
+      <div class="tile">
+        <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5h14v6H5zM5 13h14v6H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+        <h3 data-i18n="tile4">Transactions & Status Tracking</h3>
+        <p data-i18n="tile4d">Check status and service delivery milestones</p>
+      </div>
+    </div>
+  </section>
+  <section class="whatsnew" aria-label="What’s new">
+    <div class="wrap">
+      <div class="section-title" data-i18n="whatsnew">What’s New</div>
+      <div class="cards" role="list">
+        <div class="card" role="listitem">
+          <div><strong data-i18n="new1">Newly onboarded: Rural Development</strong></div>
+          <div data-i18n="new1d">Direct benefit transfer enhancements</div>
+        </div>
+        <div class="card" role="listitem">
+          <div><strong data-i18n="new2">Policy update: e-Procurement</strong></div>
+          <div data-i18n="new2d">Improved vendor transparency measures</div>
+        </div>
+        <div class="card" role="listitem">
+          <div><strong data-i18n="new3">System improvement: Analytics</strong></div>
+          <div data-i18n="new3d">Faster dashboards and real-time KPIs</div>
+        </div>
+        <div class="card" role="listitem">
+          <div><strong data-i18n="new4">Citizen help desk upgrades</strong></div>
+          <div data-i18n="new4d">Extended hours and multilingual support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="dash-preview" aria-label="Transparency dashboard preview">
+    <div class="wrap">
+      <div class="dash-panel">
+        <h4 data-i18n="previewtitle">Service timelines</h4>
+        <div class="bar"><span style="width:76%"></span></div>
+        <div class="bar" style="margin-top:8px"><span style="width:44%"></span></div>
+        <div class="bar" style="margin-top:8px"><span style="width:62%"></span></div>
+      </div>
+      <div class="dash-panel">
+        <h4 data-i18n="previewtitle2">Approval status</h4>
+        <div class="line" style="height:120px"><i style="top:38%"></i></div>
+        <a class="btn-full" href="#" data-i18n="viewfull">View Full Dashboard</a>
+      </div>
+    </div>
+  </section>
+  <section id="departments" aria-label="Departments & Government Entities">
+    <div class="dept-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="#">Home</a> &gt; <span>Departments</span></div>
+        <h1 class="dept-title">Departments & Government Entities</h1>
+        <p class="dept-sub">Explore all participating ministries, departments, and public agencies under the Transparency System.</p>
+        <div class="accent-lines"><i></i><i></i><i></i></div>
+        <div class="dept-search" role="search">
+          <input id="dept-search" type="search" aria-label="Search departments" placeholder="Search department or ministry…">
+          <button id="dept-search-btn">Search</button>
+        </div>
+      </div>
+    </div>
+    <div class="filters" aria-label="Filters">
+      <div class="wrap">
+        <select id="filter-type" aria-label="Select Ministry Type">
+          <option value="">Select Ministry Type</option>
+          <option value="Central">Central</option>
+          <option value="State">State</option>
+          <option value="Local Body">Local Body</option>
+        </select>
+        <select id="filter-sector" aria-label="Select Sector">
+          <option value="">Select Sector</option>
+          <option>Health</option>
+          <option>Education</option>
+          <option>Finance</option>
+          <option>Rural Development</option>
+          <option>Transport</option>
+          <option>Urban Development</option>
+          <option>Digital Governance</option>
+        </select>
+        <div class="status" role="group" aria-label="Status">
+          <label><input type="radio" name="status" value="">All</label>
+          <label><input type="radio" name="status" value="Active">Active</label>
+          <label><input type="radio" name="status" value="Newly Onboarded">Newly Onboarded</label>
+        </div>
+        <select id="sort-by" aria-label="Sort By">
+          <option value="az">A–Z</option>
+          <option value="services">Most Services</option>
+          <option value="rating">Performance Rating</option>
+        </select>
+        <div></div>
+      </div>
+    </div>
+    <div class="summary" aria-label="Performance overview">
+      <div class="wrap">
+        <div class="summary-item">
+          <div class="section-title">Total Departments Onboarded</div>
+          <div id="sum-depts" class="num">0</div>
+          <div class="progress"><span style="width:70%"></span></div>
+        </div>
+        <div class="summary-item">
+          <div class="section-title">Total Services Across Departments</div>
+          <div id="sum-services" class="num">0</div>
+          <div class="progress"><span style="width:62%"></span></div>
+        </div>
+        <div class="summary-item">
+          <div class="section-title">Top Performing Department</div>
+          <div id="sum-top" class="num">—</div>
+          <div class="progress"><span style="width:85%"></span></div>
+        </div>
+        <div class="summary-item">
+          <div class="section-title">Recently Added Department</div>
+          <div id="sum-recent" class="num">—</div>
+          <div class="progress"><span style="width:48%"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="dept-grid" aria-label="Departments grid">
+      <div class="wrap" id="dept-grid"></div>
+    </div>
+    <div class="dept-detail" aria-label="Department detail preview">
+      <div class="wrap">
+        <div class="section-title">Department Overview</div>
+        <div class="detail-panels">
+          <div class="panel">
+            <h4>Overview</h4>
+            <div id="detail-overview">Select a department to preview.</div>
+          </div>
+          <div class="panel">
+            <h4>Performance Metrics</h4>
+            <div class="progress"><span style="width:60%"></span></div>
+          </div>
+          <div class="panel">
+            <h4>Grievance & Feedback</h4>
+            <div id="detail-feedback">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="transparency" aria-label="Transparency & Compliance">
+      <div class="wrap">
+        <div>
+          <div class="section-title">RTI Compliance Status</div>
+          <div>Compliant across majority of departments.</div>
+        </div>
+        <div>
+          <div class="section-title">Audit Reports</div>
+          <a href="#">View latest audit summaries</a>
+        </div>
+        <div>
+          <div class="section-title">Public Data Disclosure</div>
+          <a href="#">Open data portal</a>
+        </div>
+        <div>
+          <div class="section-title">Annual Reports</div>
+          <a href="#">Download consolidated reports</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer">
+  <div class="wrap">
+    <div>
+      <div class="section-title" data-i18n="disclaimer">Government disclaimers</div>
+      <p>All data shown is for transparency and citizen awareness. Official decisions are as per respective departments.</p>
+    </div>
+    <div>
+      <div class="section-title" data-i18n="policies">Policies</div>
+      <div><a href="#" data-i18n="privacy">Privacy Policy</a></div>
+      <div><a href="#" data-i18n="terms">Terms</a></div>
+      <div><a href="#" data-i18n="accessibility">Accessibility</a></div>
+    </div>
+    <div>
+      <div class="section-title" data-i18n="contact">Contact</div>
+      <div>support@gov-transparency.example</div>
+      <div>1800-000-000</div>
+      <div>New Delhi, India</div>
+    </div>
+    <div>
+      <div class="section-title" data-i18n="social">Connect</div>
+      <div class="actions">
+        <a class="btn alt" href="#" aria-label="Twitter">Twitter</a>
+        <a class="btn alt" href="#" aria-label="Facebook">Facebook</a>
+        <a class="btn alt" href="#" aria-label="YouTube">YouTube</a>
+      </div>
+      <div style="margin-top:.6rem">
+        <a class="btn alt" href="#" aria-label="Android app">Android</a>
+        <a class="btn alt" href="#" aria-label="iOS app">iOS</a>
+      </div>
+    </div>
+  </div>
+  <div class="bar">© Government of India • Digital Governance and Transparency</div>
+</footer>
+<div id="services-modal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-title">Department Services</h3>
+      <button class="close-modal" id="close-modal" aria-label="Close modal">&times;</button>
+    </div>
+    <ul class="services-list" id="services-list"></ul>
+  </div>
+</div>
+<script>
+const html=document.documentElement
+const body=document.body
+const themeToggle=document.getElementById('theme-toggle')
+const langSel=document.getElementById('lang')
+const indicators=document.querySelectorAll('.indicators button')
+const modal=document.getElementById('services-modal')
+const closeModal=document.getElementById('close-modal')
+const servicesList=document.getElementById('services-list')
+const modalTitle=document.getElementById('modal-title')
+
+function showServicesModal(dept){
+  modalTitle.textContent=dept.name+' - Services'
+  servicesList.innerHTML=''
+  if(dept.serviceList && dept.serviceList.length>0){
+    dept.serviceList.forEach(service=>{
+      const li=document.createElement('li');
+      if (dept.name === 'Education Department') {
+          const link = document.createElement('a');
+          link.href = `issue_form.html?dept=${encodeURIComponent(dept.name)}&issue=${encodeURIComponent(service)}`;
+          link.textContent = service;
+          li.appendChild(link);
+       } else if (dept.name === 'Electricity Department') {
+          const link = document.createElement('a');
+          link.href = `issue_form2.html?dept=${encodeURIComponent(dept.name)}&issue=${encodeURIComponent(service)}`;
+          link.textContent = service;
+          li.appendChild(link);
+       } else if (dept.name === 'Water Supply Department') {
+           const link = document.createElement('a');
+           link.href = `issue_form3.html?dept=${encodeURIComponent(dept.name)}&issue=${encodeURIComponent(service)}`;
+           link.textContent = service;
+           li.appendChild(link);
+        } else if (dept.name === 'Road & Transport Department') {
+           const link = document.createElement('a');
+           link.href = `issue_form4.html?dept=${encodeURIComponent(dept.name)}&issue=${encodeURIComponent(service)}`;
+           link.textContent = service;
+           li.appendChild(link);
+        } else if (dept.name === 'Sanitation Department') {
+           const link = document.createElement('a');
+           link.href = `issue_form5.html?dept=${encodeURIComponent(dept.name)}&issue=${encodeURIComponent(service)}`;
+           link.textContent = service;
+           li.appendChild(link);
+        } else {
+          li.textContent=service;
+       }
+      servicesList.appendChild(li);
+    });
+  } else {
+    const li=document.createElement('li')
+    li.textContent='No services listed for this department yet.'
+    servicesList.appendChild(li)
+  }
+  modal.classList.add('active')
+}
+
+closeModal.addEventListener('click',()=>modal.classList.remove('active'))
+window.addEventListener('click',(e)=>{if(e.target===modal)modal.classList.remove('active')})
+
+const slides=document.querySelectorAll('.slide')
+let current=0
+function showSlide(i){slides.forEach((s,idx)=>{s.style.display=idx===i?'grid':'none'});indicators.forEach((b,idx)=>{b.setAttribute('aria-current',idx===i?'true':'false')});current=i}
+indicators.forEach((b,idx)=>b.addEventListener('click',()=>showSlide(idx)))
+slides.forEach((s,idx)=>{s.style.display=idx===0?'grid':'none'})
+let rot=setInterval(()=>showSlide((current+1)%slides.length),8000)
+document.querySelector('.slider').addEventListener('mouseenter',()=>clearInterval(rot))
+document.querySelector('.slider').addEventListener('mouseleave',()=>rot=setInterval(()=>showSlide((current+1)%slides.length),8000))
+themeToggle.addEventListener('click',()=>{if(body.getAttribute('data-theme')==='dark'){body.setAttribute('data-theme','light')}else{body.setAttribute('data-theme','dark')}})
+const dict={
+en:{
+ministry:"Ministry of Digital Governance",
+mode:"Dark/Light",
+help:"Help",
+home:"Home",
+services:"Services",
+departments:"Departments",
+dashboard:"Transparency Dashboard",
+reports:"Reports & Analytics",
+grievance:"Grievance / Feedback",
+login:"Login / Register",
+headline:"Transparent Governance. Trusted Services. Empowered Citizens.",
+subtext:"Track, monitor, and analyze government services in real time",
+explore:"Explore Services",
+viewdash:"View Transparency Dashboard",
+timelines:"Service timelines",
+approvals:"Approval status",
+performance:"Performance metrics",
+status:"Service status",
+headline2:"Accountability through open data and service visibility",
+subtext2:"Monitor performance metrics across departments and services",
+headline3:"Accessible and citizen-friendly government services",
+subtext3:"Use multilingual support, adjustable fonts, and high-contrast views",
+coverage:"National coverage",
+delivery:"Service delivery",
+dept:"Departments Onboarded",
+servicesStat:"Total Services",
+users:"Registered Users",
+tx:"Total Transactions",
+avg:"Average Service Delivery Time",
+tile1:"Departments & Entities",
+tile1d:"Browse all participating ministries and agencies",
+tile2:"Citizen Services",
+tile2d:"Access services unified across government",
+tile3:"Service Registrations",
+tile3d:"Register, track, and manage applications",
+tile4:"Transactions & Status Tracking",
+tile4d:"Check status and service delivery milestones",
+whatsnew:"What’s New",
+new1:"Newly onboarded: Rural Development",
+new1d:"Direct benefit transfer enhancements",
+new2:"Policy update: e-Procurement",
+new2d:"Improved vendor transparency measures",
+new3:"System improvement: Analytics",
+new3d:"Faster dashboards and real-time KPIs",
+new4:"Citizen help desk upgrades",
+new4d:"Extended hours and multilingual support",
+previewtitle:"Service timelines",
+previewtitle2:"Approval status",
+viewfull:"View Full Dashboard",
+disclaimer:"Government disclaimers",
+policies:"Policies",
+privacy:"Privacy Policy",
+terms:"Terms",
+accessibility:"Accessibility",
+contact:"Contact",
+social:"Connect"
+},
+hi:{
+ministry:"डिजिटल शासन मंत्रालय",
+mode:"डार्क/लाइट",
+help:"सहायता",
+home:"मुखपृष्ठ",
+services:"सेवाएँ",
+departments:"विभाग",
+dashboard:"पारदर्शिता डैशबोर्ड",
+reports:"रिपोर्ट्स और विश्लेषण",
+grievance:"शिकायत / प्रतिपुष्टि",
+login:"लॉगिन / पंजीकरण",
+headline:"पारदर्शी शासन. विश्वसनीय सेवाएँ. सशक्त नागरिक.",
+subtext:"सरकारी सेवाओं को रीयल टाइम में ट्रैक और विश्लेषित करें",
+explore:"सेवाएँ देखें",
+viewdash:"डैशबोर्ड देखें",
+timelines:"सेवा समय-सीमा",
+approvals:"स्वीकृति स्थिति",
+performance:"प्रदर्शन मापदंड",
+status:"सेवा स्थिति",
+headline2:"खुले डेटा और दृश्यता से जवाबदेही",
+subtext2:"विभागों और सेवाओं में प्रदर्शन मॉनिटर करें",
+headline3:"सुगम और नागरिक-अनुकूल सरकारी सेवाएँ",
+subtext3:"बहुभाषी सहायता, फ़ॉन्ट आकार और हाई-कॉन्ट्रास्ट",
+coverage:"राष्ट्रीय कवरेज",
+delivery:"सेवा वितरण",
+dept:"ऑनबोर्डेड विभाग",
+servicesStat:"कुल सेवाएँ",
+users:"पंजीकृत उपयोगकर्ता",
+tx:"कुल लेनदेन",
+avg:"औसत सेवा वितरण समय",
+tile1:"विभाग और संस्थाएँ",
+tile1d:"सभी मंत्रालय और एजेंसियाँ देखें",
+tile2:"नागरिक सेवाएँ",
+tile2d:"सरकार भर की एकीकृत सेवाएँ",
+tile3:"सेवा पंजीकरण",
+tile3d:"आवेदन पंजीकरण और ट्रैक करें",
+tile4:"लेनदेन और स्थिति ट्रैकिंग",
+tile4d:"स्थिति और डिलीवरी माइलस्टोन देखें",
+whatsnew:"नया क्या है",
+new1:"नया ऑनबोर्ड: ग्रामीण विकास",
+new1d:"डीबीटी सुधार",
+new2:"नीति अद्यतन: ई-प्रोक्योरमेंट",
+new2d:"बेहतर विक्रेता पारदर्शिता",
+new3:"प्रणाली सुधार: विश्लेषिकी",
+new3d:"तेज़ डैशबोर्ड और रीयल टाइम KPI",
+new4:"नागरिक सहायता डेस्क उन्नयन",
+new4d:"विस्तारित समय और बहुभाषी सहायता",
+previewtitle:"सेवा समय-सीमा",
+previewtitle2:"स्वीकृति स्थिति",
+viewfull:"पूरा डैशबोर्ड देखें",
+disclaimer:"सरकारी अस्वीकरण",
+policies:"नीतियाँ",
+privacy:"गोपनीयता नीति",
+terms:"नियम",
+accessibility:"एक्सेसिबिलिटी",
+contact:"संपर्क",
+social:"कनेक्ट"
+},
+bn:{
+ministry:"ডিজিটাল গভর্ন্যান্স মন্ত্রক",
+mode:"ডার্ক/লাইট",
+help:"সহায়তা",
+home:"হোম",
+services:"সেবা",
+departments:"বিভাগ",
+dashboard:"স্বচ্ছতা ড্যাশবোর্ড",
+reports:"রিপোর্টস ও অ্যানালিটিক্স",
+grievance:"অভিযোগ / প্রতিক্রিয়া",
+login:"লগইন / নিবন্ধন",
+headline:"স্বচ্ছ শাসন. বিশ্বাসযোগ্য সেবা. ক্ষমতায়িত নাগরিক.",
+subtext:"সরকারি সেবা রিয়েল টাইমে ট্র্যাক ও বিশ্লেষণ করুন",
+explore:"সেবা দেখুন",
+viewdash:"ড্যাশবোর্ড দেখুন"
+},
+mr:{
+ministry:"डिजिटल प्रशासन मंत्रालय",
+mode:"डार्क/लाइट",
+help:"मदत",
+home:"मुखपृष्ठ",
+services:"सेवा",
+departments:"विभाग",
+dashboard:"पारदर्शकता डॅशबोर्ड",
+reports:"अहवाल आणि विश्लेषण",
+grievance:"तक्रार / अभिप्राय",
+login:"लॉगिन / नोंदणी",
+headline:"पारदर्शक शासन. विश्वसनीय सेवा. सबलीकृत नागरिक.",
+subtext:"सरकारी सेवा रिअल टाइममध्ये ट्रॅक आणि विश्लेषित करा",
+explore:"सेवा पाहा",
+viewdash:"डॅशबोर्ड पाहा"
+}
+}
+const departmentsData=[
+{name:"Education Department",desc:"School and higher education initiatives",type:"Central",sector:"Education",status:"Active",services:180,avgTime:2.8,citizenSat:88,logo:"ME",serviceList:["Scholarship inquiry","School infrastructure complaint","School certificate issuance","Admission issue","Mid-day meal complaint"]},
+{name:"Electricity Department",desc:"Maintains electricity supply & power services",type:"Central",sector:"Rural Development",status:"Newly Onboarded",services:140,avgTime:3.2,citizenSat:85,logo:"RD",serviceList:["Power outage complaint","Bill issue","Streetlight issue","Electric pole damage"]},
+{name:"Water Supply Department",desc:"Provides and manages water supply ",type:"Central",sector:"Finance",status:"Active",services:200,avgTime:2.5,citizenSat:90,logo:"MF",serviceList:["No water supply complaint","Water pipeline leakage","Water contamination complaint","Water bill correction"]},
+{name:"Road & Transport Department",desc:"Transport regulation and licensing",type:"State",sector:"Transport",status:"Active",services:95,avgTime:3.0,citizenSat:84,logo:"TD",serviceList:["Road damage report","Pothole complaint","Traffic signal not working","Road accident hazard report","Broken divider complaint","Road construction delay complaint"]},
+{name:"Sanitation Department",desc:"Handles waste and sewage management",type:"State",sector:"Urban Development",status:"Active",services:120,avgTime:2.7,citizenSat:86,logo:"UDA",serviceList:["Garbage Collection","Sewage Blockage","Public Toilet Maintance","Drain overflow complaint","Fogging/mosquito controller","Waste dumping complaint"]},
+]
+function renderDepartments(list){
+  const grid=document.getElementById('dept-grid')
+  grid.innerHTML=''
+  list.forEach(d=>{
+    const card=document.createElement('div')
+    card.className='dept-card'
+    card.innerHTML=
+      '<div class="dept-head">'+
+        '<div class="dept-logo">'+d.logo+'</div>'+
+        '<div><h3 class="dept-name">'+d.name+'</h3><p class="dept-desc">'+d.desc+'</p></div>'+
+      '</div>'+
+      '<div class="dept-stats">'+
+        '<div class="dept-stat"><div class="num">'+d.services+'</div><div>Total Services</div></div>'+
+        '<div class="dept-stat"><div class="num">'+d.avgTime+'d</div><div>Avg Delivery Time</div></div>'+
+        '<div class="dept-stat"><div class="num">'+d.citizenSat+'%</div><div>Citizen Satisfaction</div></div>'+
+      '</div>'+
+      '<div class="dept-actions">'+
+        '<button class="btn view-services-btn">View Services</button>'+
+        '<a href="#" class="btn alt">View Performance Dashboard</a>'+
+      '</div>'
+    card.querySelector('.view-services-btn').addEventListener('click',(e)=>{
+      e.stopPropagation()
+      showServicesModal(d)
+    })
+    card.addEventListener('click',()=>{
+      document.getElementById('detail-overview').textContent=d.name+' • '+d.type+' • '+d.sector
+      document.getElementById('detail-feedback').textContent='Citizen Satisfaction: '+d.citizenSat+'%'
+    })
+    grid.appendChild(card)
+  })
+}
+function applySummary(list){
+  const totalDepts=list.length
+  const totalServices=list.reduce((a,b)=>a+b.services,0)
+  const top=list.slice().sort((a,b)=>a.avgTime-b.avgTime)[0]
+  const recent=list.find(x=>x.status==='Newly Onboarded')||list[0]
+  document.getElementById('sum-depts').textContent=totalDepts
+  document.getElementById('sum-services').textContent=totalServices
+  document.getElementById('sum-top').textContent=top?top.name:'—'
+  document.getElementById('sum-recent').textContent=recent?recent.name:'—'
+}
+function currentFilters(){
+  const q=(document.getElementById('dept-search').value||'').toLowerCase()
+  const type=document.getElementById('filter-type').value
+  const sector=document.getElementById('filter-sector').value
+  const statusSel=document.querySelector('.status input[name="status"]:checked')
+  const status=statusSel?statusSel.value:''
+  const sort=document.getElementById('sort-by').value
+  let list=departmentsData.filter(d=>{
+    const qok=!q||(d.name.toLowerCase().includes(q)||d.desc.toLowerCase().includes(q))
+    const tok=!type||d.type===type
+    const sok=!sector||d.sector===sector
+    const stok=!status||d.status===status
+    return qok&&tok&&sok&&stok
+  })
+  if(sort==='az')list=list.sort((a,b)=>a.name.localeCompare(b.name))
+  if(sort==='services')list=list.sort((a,b)=>b.services-a.services)
+  if(sort==='rating')list=list.sort((a,b)=>b.citizenSat-a.citizenSat)
+  renderDepartments(list)
+  applySummary(list)
+}
+document.getElementById('dept-search-btn').addEventListener('click',currentFilters)
+document.getElementById('dept-search').addEventListener('input',currentFilters)
+document.getElementById('filter-type').addEventListener('change',currentFilters)
+document.getElementById('filter-sector').addEventListener('change',currentFilters)
+document.querySelectorAll('.status input[name="status"]').forEach(i=>i.addEventListener('change',currentFilters))
+document.getElementById('sort-by').addEventListener('change',currentFilters)
+renderDepartments(departmentsData)
+applySummary(departmentsData)
+function applyLang(l){const d=dict[l]||dict.en;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k]})}
+langSel.addEventListener('change',e=>applyLang(e.target.value))
+applyLang('en')
+
+function checkAuth() {
+  const user = JSON.parse(localStorage.getItem('user'));
+  const authContainer = document.getElementById('auth-container');
+  if (user) {
+    authContainer.innerHTML = `
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="color: var(--text); font-weight: 600;">Welcome, ${user.name}</span>
+        <button class="cta" id="logout-btn">Logout</button>
+      </div>
+    `;
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('user');
+      window.location.reload();
+    });
+  }
+}
+checkAuth();
+</script>
+</body>
+</html>
